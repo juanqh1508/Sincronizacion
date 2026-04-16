@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Sincronización Infoplazas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="title-group">
+                    <i data-lucide="refresh-cw-off" class="icon-title"></i>
+                    <div>
+                        <h1>Monitor de Sincronización</h1>
+                        <h2 style="font-size: 1.25rem; font-weight: 600; color: #fff; margin-top: 2px;">Infoplazas AIP
+                        </h2>
+                        <p
+                            style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; letter-spacing: 0.05em;">
+                            desarrollado por <span style="color: var(--accent-primary); font-weight: 600;">Juan
+                                Quiel</span></p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="settings-btn" class="btn-icon">
+                        <i data-lucide="settings"></i>
+                    </button>
+                    <button id="refresh-btn" class="btn-refresh">
+                        <i data-lucide="refresh-cw"></i>
+                        Actualizar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section class="stats-overview">
+            <div class="stat-card total">
+                <span class="stat-label">Total Infoplazas</span>
+                <span id="total-count" class="stat-value">0</span>
+            </div>
+            <div class="stat-card success">
+                <span class="stat-label">Sincronizados</span>
+                <span id="synced-count" class="stat-value">0</span>
+            </div>
+            <div class="stat-card danger">
+                <span class="stat-label">Atrasados</span>
+                <span id="delayed-count" class="stat-value">0</span>
+            </div>
+        </section>
+
+        <div id="loading" class="loading-container">
+            <div class="loader"></div>
+            <p>Escaneando carpetas de OneDrive...</p>
+        </div>
+
+        <div id="error-message" class="error-container hidden">
+            <i data-lucide="alert-circle"></i>
+            <p id="error-text"></p>
+        </div>
+
+        <section id="table-container" class="table-card hidden">
+            <table id="sync-table">
+                <thead>
+                    <tr>
+                        <th data-sort="status">Est. <i data-lucide="chevrons-up-down"></i></th>
+                        <th data-sort="infoplaza">Infoplaza <i data-lucide="chevrons-up-down"></i></th>
+                        <th data-sort="enlace">Enlace <i data-lucide="chevrons-up-down"></i></th>
+                        <th data-sort="timestamp">Última Sincronización <i data-lucide="chevrons-up-down"></i></th>
+                        <th data-sort="days_diff">Días Inactivos <i data-lucide="chevrons-up-down"></i></th>
+                        <th data-sort="file_count">Archivos <i data-lucide="chevrons-up-down"></i></th>
+                        <th style="cursor: default;">Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Filas activas -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="hidden-section" class="hidden-entities-container hidden">
+            <div class="section-divider">
+                <span>Infoplazas Ocultas / Inactivas</span>
+                <div class="line"></div>
+            </div>
+            <div class="table-card secondary">
+                <table id="hidden-sync-table">
+                    <tbody id="hidden-table-body">
+                        <!-- Filas ocultas -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal">
+            <h2><i data-lucide="folder-open"></i> Configuración</h2>
+
+            <div class="input-group">
+                <label for="folder-path">Ruta de la Carpeta</label>
+                <input type="text" id="folder-path" placeholder="Ej: C:\Users\Juan\OneDrive\Sincronizacion">
+            </div>
+
+            <div class="hidden-manager">
+                <label>Infoplazas Ocultas</label>
+                <div id="hidden-list" class="hidden-items-list">
+                    <!-- Nombres ocultos aquí -->
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="close-settings" class="btn-secondary">Cerrar</button>
+                <button id="save-settings" class="btn-primary">Guardar Ruta</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
